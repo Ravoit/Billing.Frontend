@@ -1,0 +1,55 @@
+<div class="container">
+  @if (receipt() == null) {
+    <h2>Submit New Order</h2>
+    <form [formGroup]="orderForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="orderNumber">Order Number</label>
+        <input id="orderNumber" type="text" formControlName="orderNumber">
+      </div>
+
+      <div class="form-group">
+        <label for="userId">User ID</label>
+        <input id="userId" type="text" formControlName="userId">
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" formControlName="amount">
+      </div>
+
+      <div class="form-group">
+        <label for="paymentGatewayId">Payment Gateway</label>
+        <select id="paymentGatewayId" formControlName="paymentGatewayId">
+          <option value="">Select Gateway</option>
+          @for (gateway of gateways; track gateway.id) {
+            <option [value]="gateway.id">{{ gateway.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description (Optional)</label>
+        <textarea id="description" formControlName="description"></textarea>
+      </div>
+
+      <button type="submit" [disabled]="orderForm.invalid">
+        Submit Order
+      </button>
+    </form>
+  } @else {
+    <div class="receipt">
+      <h3>Payment Successful!</h3>
+      <p><strong>Order Number:</strong> {{ receipt()?.orderNumber }}</p>
+      <p><strong>Amount:</strong> {{ receipt()?.amount | currency }}</p>
+      <p><strong>Confirmation:</strong> {{ receipt()?.paymentConfirmation }}</p>
+      <p><strong>Timestamp:</strong> {{ receipt()?.timestamp | date:'medium' }}</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error">
+      <h3>Payment Failed</h3>
+      <p>{{ error() }}</p>
+    </div>
+  }
+</div>
