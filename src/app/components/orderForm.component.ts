@@ -6,7 +6,7 @@ import {PaymentReceiptModel} from '../models/paymentReceipt.model';
 import {OrderRequestModel} from '../models/orderRequest.model';
 
 @Component({
-  selector: 'orderForm',
+  selector: 'order-form',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './orderForm.component.html',

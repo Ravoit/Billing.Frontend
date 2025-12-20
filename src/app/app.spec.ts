@@ -1,23 +1,34 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {App} from './app';
+import {By} from '@angular/platform-browser';
+import {OrderForm} from './components/orderForm.component';
+import {provideRouter, Router} from '@angular/router';
+import {routes} from './app.routes'; // Import your routes
 
 describe('App', () => {
+  let fixture: ComponentFixture<App>;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [
+        provideRouter(routes) // Provide routes to the testing module
+      ]
     }).compileComponents();
+
+    fixture = TestBed.createComponent(App);
   });
 
   it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    let component = fixture.componentInstance;
+    expect(component).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
+  it('should contain order form', async () => {
+    const router = TestBed.inject(Router);
+    router.initialNavigation();
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Frontend');
+    let orderForm = fixture.debugElement.query(By.directive(OrderForm));
+    expect(orderForm).toBeTruthy();
   });
 });
